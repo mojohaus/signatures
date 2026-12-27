@@ -4,14 +4,16 @@ This repository holds one small Maven artifact per JDK/JEE signature — for exa
 
 ## Build and test
 
+For signature changes, identify the target platform and check one API that belongs in the signature
+and one that should be absent.
+
 - Work on one signature directory at a time; build it from inside that directory. A signature module generates its signature from the JDK named in its POM
   through a Maven toolchain, so it builds only where that JDK is registered; `signatures-parent` builds anywhere.
 - A signature change is a compatibility contract for every consumer that pins it. Do not add, remove or rename a class in a signature without a deliberate version change.
 
 ## Documentation updates
 
-A change that users or contributors can notice ships with the documentation it affects, in the same
-pull request. A refactor with no visible effect needs none.
+Update affected docs in the same PR for user or contributor changes. Internal refactors need no docs.
 
 - The signature list and its versions are in `signatures-parent/src/site/markdown/index.md`; keep it
   in line with what is on Maven Central, and mark a signature that has no release as not yet
